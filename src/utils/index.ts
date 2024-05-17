@@ -1,9 +1,7 @@
-import { v4 as uuidv4 } from "uuid";
-
 const generateIds = (count: number): string[] => {
   const uuids: string[] = [];
   for (let i = 0; i < count; i++) {
-    const id = uuidv4();
+    const id = self.crypto.randomUUID();
     uuids.push(id);
   }
   return uuids;

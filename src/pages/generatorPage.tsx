@@ -14,7 +14,6 @@ import {
 import { LOCAL_STORAGE_WITH_BLOCK_COPY, LOCAL_STORAGE_WITH_QUOTES, TITLE } from "@/data/contants";
 import { LuRefreshCw } from "react-icons/lu";
 import { LuClipboardCopy } from "react-icons/lu";
-import { v4 as uuidv4 } from "uuid";
 import SettingsDrawer from "@/components/settingsDrawer";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { generateIds, copyToClipboard, handleWithQuotes, handleWithBlockCopy, handleArrayToString } from "@/utils";
@@ -24,7 +23,7 @@ const RESET_TOAST_DELAY_MS = 1000;
 const GeneratorPage = () => {
   document.title = `Generator | ${TITLE}`;
 
-  const [uuid, setUuid] = useState<string[]>([uuidv4()]);
+  const [uuid, setUuid] = useState<string[]>([self.crypto.randomUUID()]);
 
   const [withQuotesStorage] = useLocalStorage<boolean | null>(LOCAL_STORAGE_WITH_QUOTES, true);
   const [WithBlockCopyStorage] = useLocalStorage<boolean | null>(LOCAL_STORAGE_WITH_BLOCK_COPY, true);
