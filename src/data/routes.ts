@@ -22,14 +22,4 @@ export type IRoute = {
   component: React.LazyExoticComponent<() => JSX.Element> | null;
 };
 
-// export const GlobalNavigation: Record<GlobalRouteKey, IRoute> = {
-//   [GlobalRouteKey.GENERATOR]: {
-//     name: "Generator",
-//     path: GlobalPath.GENERATOR,
-//     key: GlobalRouteKey.GENERATOR,
-//     icon: SiAboutdotme,
-//     component: ToggleGenerator,
-//   },
-// };
-
 export const ActionItems = [{ component: ToggleTheme }, { component: GitHub }];
