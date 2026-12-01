@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   Box,
   Flex,
@@ -62,7 +62,7 @@ const GeneratorPage = () => {
             variant: "subtle",
           });
         });
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "An error occurred during the copy operation.",
@@ -82,10 +82,6 @@ const GeneratorPage = () => {
     const ids = generateIds(count);
     setUuid(ids);
   }, []);
-
-  useEffect(() => {
-    handleGenerateIds;
-  }, [handleGenerateIds]);
 
   return (
     <Flex gap="12" flexDirection={"column"} justifyItems={"center"} alignItems={"center"} pb={12} px={2}>
