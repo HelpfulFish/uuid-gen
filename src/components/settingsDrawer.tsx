@@ -23,6 +23,14 @@ import {
 } from "@chakra-ui/react";
 import React, { useCallback } from "react";
 
+// Faster than Chakra's default slide, which opens with a slow-settling spring
+const DRAWER_MOTION = {
+  variants: {
+    enter: { x: 0, y: 0, transition: { duration: 0.15, ease: "easeOut" } },
+    exit: { x: 0, y: "100%", transition: { duration: 0.1, ease: "easeIn" } },
+  },
+} as const;
+
 type ISettingsDrawers = {
   setWithQuotes: React.Dispatch<React.SetStateAction<boolean>>;
   setWithBlockCopy: React.Dispatch<React.SetStateAction<boolean>>;
@@ -63,7 +71,7 @@ const SettingsDrawer = ({ setWithQuotes, setWithBlockCopy }: ISettingsDrawers) =
       />
       <Drawer onClose={onClose} isOpen={isOpen} size={"full"} placement="bottom">
         <DrawerOverlay />
-        <DrawerContent pl={2} py={2} bg={colorMode === "light" ? "white" : "gray.900"}>
+        <DrawerContent motionProps={DRAWER_MOTION} pl={2} py={2} bg={colorMode === "light" ? "white" : "gray.900"}>
           <DrawerCloseButton />
           <DrawerHeader fontSize="medium">{TITLE}</DrawerHeader>
           <DrawerBody>

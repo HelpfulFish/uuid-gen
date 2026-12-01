@@ -1,4 +1,34 @@
-import { handleWithQuotes, handleWithBlockCopy, handleArrayToString } from ".";
+import { generateIds, copyToClipboard, handleWithQuotes, handleWithBlockCopy, handleArrayToString } from ".";
+
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+describe("generateIds", () => {
+  test("should return the requested number of ids", () => {
+    expect(generateIds(1)).toHaveLength(1);
+    expect(generateIds(5)).toHaveLength(5);
+  });
+
+  test("should return an empty array when count is 0", () => {
+    expect(generateIds(0)).toEqual([]);
+  });
+
+  test("should return valid, unique v4 uuids", () => {
+    const ids = generateIds(50);
+    ids.forEach((id) => expect(id).toMatch(UUID_V4));
+    expect(new Set(ids).size).toBe(50);
+  });
+});
+
+describe("copyToClipboard", () => {
+  test("should write the text to the clipboard", async () => {
+    const writeText = jest.fn().mockResolvedValue(undefined);
+    Object.defineProperty(window.navigator, "clipboard", { value: { writeText }, configurable: true });
+
+    await copyToClipboard("some text");
+
+    expect(writeText).toHaveBeenCalledWith("some text");
+  });
+});
 
 describe("handleWithQuotes", () => {
   test("should wrap each string with double quotes when withQuotes is true", () => {
