@@ -38,7 +38,8 @@ jobs:
           cp -r dist/* ${{ env.REPOSITORY_NAME }}-firefox/
 
           tar -czvf ${{ env.REPOSITORY_NAME }}-firefox.tar.gz ${{ env.REPOSITORY_NAME }}-firefox
-          zip -r ${{ env.REPOSITORY_NAME }}-firefox.zip ${{ env.REPOSITORY_NAME }}-firefox
+          # Firefox needs manifest.json at the root of the zip, so zip the folder contents
+          (cd ${{ env.REPOSITORY_NAME }}-firefox && zip -r ../${{ env.REPOSITORY_NAME }}-firefox.zip .)
 
           # Calculate checksums
           CHECKSUM_TAR=$(shasum -a 256 ${{ env.REPOSITORY_NAME }}-firefox.tar.gz | cut -d ' ' -f 1)
